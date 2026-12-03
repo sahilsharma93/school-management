@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>School Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    overflow:hidden;
+}
+
+.background{
+    position:absolute;
+    width:100%;
+    height:100%;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(40px);
+}
+
+.circle1{
+    width:250px;
+    height:250px;
+    background:#60a5fa;
+    top:10%;
+    left:10%;
+}
+
+.circle2{
+    width:300px;
+    height:300px;
+    background:#3b82f6;
+    bottom:10%;
+    right:10%;
+}
+
+.login-container{
+    width:420px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:40px;
+    color:white;
+    z-index:1;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.logo h1{
+    font-size:30px;
+    font-weight:700;
+}
+
+.logo p{
+    color:#dbeafe;
+    margin-top:5px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:15px;
+}
+
+.input-group input::placeholder{
+    color:#cbd5e1;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#1e3a8a;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-3px);
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    margin-top:15px;
+    font-size:14px;
+}
+
+.options a{
+    color:white;
+    text-decoration:none;
+}
+
+.register-links{
+    text-align:center;
+    margin-top:25px;
+}
+
+.register-links a{
+    color:#93c5fd;
+    text-decoration:none;
+    display:block;
+    margin-top:8px;
+}
+
+@media(max-width:500px){
+
+    .login-container{
+        width:90%;
+        padding:30px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+</div>
+
+<div class="login-container">
+
+    <div class="logo">
+        <h1>🏫 Smart School</h1>
+        <p>School Management System</p>
+        <h2 id="loginTitle">Login</h2>
+    </div>
+
+    <form action="/login" method="post">
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="hidden" name="role" id="role">
+            <input name="email"
+
+                type="email"
+                placeholder="Enter your email"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input name="password"
+                type="password"
+                placeholder="Enter your password"
+                required>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+
+    </form>
+
+    <div class="options">
+        <a href="#">Forgot Password?</a>
+        <a href="#">Help</a>
+    </div>
+
+    
+</div>
+<script>
+
+window.onload = function(){
+
+    let role = localStorage.getItem("role");
+
+    document.getElementById("role").value = role;
+
+    if(role=="student"){
+        document.getElementById("loginTitle")
+        .innerHTML="🎓 Student Login";
+    }
+
+    if(role=="teacher"){
+        document.getElementById("loginTitle")
+        .innerHTML="👨‍🏫 Teacher Login";
+    }
+
+    if(role=="admins"){
+        document.getElementById("loginTitle")
+        .innerHTML="👨‍💼 Admin Login";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Teacher Registration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+.container{
+    width:100%;
+    max-width:950px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:25px;
+    padding:40px;
+    color:white;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.title h1{
+    font-size:35px;
+}
+
+.title p{
+    color:#dbeafe;
+    margin-top:8px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-group label{
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:15px;
+}
+
+.input-group input::placeholder,
+textarea::placeholder{
+    color:#cbd5e1;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+.full-width{
+    grid-column:span 2;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#1e3a8a;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full-width{
+        grid-column:span 1;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="title">
+        <h1>👨‍🏫 Teacher Registration</h1>
+        <p>Create your teacher account</p>
+    </div>
+
+    <form action="/register_teacher"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input name ="full_name" type="text" placeholder="Enter Full Name">
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input name ="email" type="email" placeholder="Enter Email">
+            </div>
+
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input name ="mobile" type="tel" placeholder="Enter Mobile Number">
+            </div>
+
+            <div class="input-group">
+                <label>Qualification</label>
+                <input name ="Qualification" type="text" placeholder="B.Ed / M.Sc / M.A etc">
+            </div>
+
+            <div class="input-group">
+                <label>Subject</label>
+                <input name ="Subject" type="text" placeholder="Mathematics / Science">
+            </div>
+
+            <div class="input-group">
+                <label>Experience (Years)</label>
+                <input name ="Experience" type="number" placeholder="Enter Experience">
+            </div>
+
+            <div class="input-group">
+                <label>Joining Date</label>
+                <input name = "Joining_Date" type="date">
+            </div>
+
+            <div class="input-group">
+                <label>Salary</label>
+                <input name ="Salary" type="number" placeholder="Enter Salary">
+            </div>
+
+            <div class="input-group">
+                <label>Upload Photo</label>
+                <input name="photo" type="file">
+            </div>
+
+            <div class="input-group">
+                <label>Employee ID</label>
+                <input name ="Employee_ID" type="text" placeholder="Teacher ID">
+            </div>
+
+            <div class="input-group full-width">
+                <label>Address</label>
+                <textarea name ="Address" placeholder="Enter Full Address"></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input name ="password" type="password" placeholder="Create Password">
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" placeholder="Confirm Password">
+            </div>
+
+            <div class="full-width">
+                <button type="submit" class="submit-btn">
+                    Register Teacher
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
